@@ -1,5 +1,8 @@
 .button
 {
+    display: inline-block;
+    font-family: sans-serif;
+    text-decoration: none;
     padding: 20px 40px;
     font-size: 25px;
     color: black;
@@ -49,16 +52,56 @@ input[type=reset]
     font-size: x-large;
 }
 
-input[type=textfield]:hover
+input[type=text]:hover
 {
     cursor:text;
     font-size: x-large;
 }
 
-input[type=textfield]
+input[type=text]
 {
     border-spacing: 5px;
     border-radius: 5px;
     cursor:text;
     font-size: x-large;
+}
+
+:focus-visible
+{
+    outline: 3px solid #8ab4f8;
+    outline-offset: 2px;
+}
+
+.teclado
+{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    max-width: 415px;
+    margin: 0 auto;
+}
+
+.teclado input
+{
+    min-width: 0;
+    height: min(100px, 13vh);
+}
+
+.teclado input[type=text]
+{
+    grid-column: 1 / -1;
+    padding: 0 10px;
+}
+
+.teclado .tres { grid-column: span 3; }
+.teclado .duas { grid-column: span 2; }
+
+#erro
+{
+    grid-column: 1 / -1;
+    min-height: 1.3em;
+    margin: 0;
+    color: #f5b8b8;
+    font-family: sans-serif;
+    text-align: center;
 }

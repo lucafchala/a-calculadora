@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>A apresentação</title>
     <link rel="icon" type="image/x-icon" href="favicon_presentation.ico">
     <link rel="stylesheet" href="style.css">
 	</head>
-</html> 
 
 <body bgcolor="202124" text="cccccc" >
     <center>
@@ -20,9 +20,7 @@
         <br>
         <br>
         <br>
-        <a href="calculadora.html">
-            <button class="button">clique-me</button>
-        </a>
+        <a class="button" href="calculadora.html">clique-me</a>
         <marquee scrollamount="5">
             <h1>Clique-o</h1>   
         </marquee>
@@ -43,5 +41,9 @@
         </marquee>
 
     </center>   
+    <script>
+        // Quem pediu menos movimento ao sistema vê os letreiros parados.
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('marquee').forEach(m => m.stop());
+    </script>
 </body>
-        
+</html>
