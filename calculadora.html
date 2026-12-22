@@ -1,42 +1,61 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>A calculadora</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 	<link rel="stylesheet" href="style.css">
 	</head>
-</html>
 
 <body bgcolor="202124" text="black" >
 	<form name="calculator" autocomplete="off">	
-		<center>
-			<input type="textfield" name="ans" value="" style="width:401px; height:100px" autofocus class="calculator-input">
-			<br>
-			<br>
-			<input type="reset" style="width:308px; height:100px" value="Reset">
-			<input type="button" style="width:100px; height:100px" value="/" onClick="document.calculator.ans.value+='/'">
-			<br>
-			<input type="button" style="width:100px; height:100px" value='7' onClick="document.calculator.ans.value+='7'">
-			<input type="button" style="width:100px; height:100px" value='8' onClick="document.calculator.ans.value+='8'">
-			<input type="button" style="width:100px; height:100px" value='9' onClick="document.calculator.ans.value+='9'">
-			<input type="button" style="width:100px; height:100px" value='*' onClick="document.calculator.ans.value+='*'">
-			<br>
-			<input type="button" style="width:100px; height:100px" value='4' onClick="document.calculator.ans.value+='4'">
-			<input type="button" style="width:100px; height:100px" value='5' onClick="document.calculator.ans.value+='5'">
-			<input type="button" style="width:100px; height:100px" value='6' onClick="document.calculator.ans.value+='6'">
-			<input type="button" style="width:100px; height:100px" value='-' onClick="document.calculator.ans.value+='-'">
-			<br>
-			<input type="button" style="width:100px; height:100px" value='1' onClick="document.calculator.ans.value+='1'">
-			<input type="button" style="width:100px; height:100px" value='2' onClick="document.calculator.ans.value+='2'">
-			<input type="button" style="width:100px; height:100px" value='3' onClick="document.calculator.ans.value+='3'">
-			<input type="button" style="width:100px; height:100px" value='+' onClick="document.calculator.ans.value+='+'">
-			<br>
-			<input type="button" style="width:100px; height:100px" value="," onClick="document.calculator.ans.value+='.'">
-			<input type="button" style="width:100px; height:100px" value="0" onClick="document.calculator.ans.value+='0'">
-			<input type="button" style="width:205px; height:100px" value="=" onClick="document.calculator.ans.value=eval(document.calculator.ans.value)">
-		</center> 
+		<div class="teclado">
+			<input type="text" name="ans" value="" aria-label="Conta" inputmode="decimal" class="calculator-input">
+			<p id="erro" role="status"></p>
+			<input type="reset" class="tres" value="Reset">
+			<input type="button" value="/" aria-label="dividir" onClick="tecla('/')">
+			<input type="button" value='7' onClick="tecla('7')">
+			<input type="button" value='8' onClick="tecla('8')">
+			<input type="button" value='9' onClick="tecla('9')">
+			<input type="button" value='*' aria-label="vezes" onClick="tecla('*')">
+			<input type="button" value='4' onClick="tecla('4')">
+			<input type="button" value='5' onClick="tecla('5')">
+			<input type="button" value='6' onClick="tecla('6')">
+			<input type="button" value='-' aria-label="menos" onClick="tecla('-')">
+			<input type="button" value='1' onClick="tecla('1')">
+			<input type="button" value='2' onClick="tecla('2')">
+			<input type="button" value='3' onClick="tecla('3')">
+			<input type="button" value='+' aria-label="mais" onClick="tecla('+')">
+			<input type="button" value="," onClick="tecla(',')">
+			<input type="button" value="0" onClick="tecla('0')">
+			<input type="button" class="duas" value="=" aria-label="igual" onClick="calcula()">
+		</div>
 	</form>
+	<script>
+		const form = document.calculator, tela = form.ans, erro = document.getElementById('erro');
+		// No computador já dá para digitar; no celular, focar abriria o teclado por cima dos botões.
+		if (matchMedia('(pointer: fine)').matches) tela.focus();
+
+		function tecla(t) { tela.value += t; erro.textContent = ''; }
+
+		function calcula() {
+			// Só número e operador chegam ao eval. A vírgula vira ponto: sem isso, 1,5*2 dava 10.
+			const conta = tela.value.replace(/,/g, '.');
+			if (!conta.trim()) return;
+			erro.textContent = '';
+			try {
+				if (!/^[\d\s.+\-*\/()]+$/.test(conta) || /\/[\/*]/.test(conta)) throw 0; // "//" abriria um comentário
+				const r = eval(conta);
+				if (!Number.isFinite(r)) { erro.textContent = 'Não dá para dividir por zero.'; return; }
+				tela.value = String(+r.toPrecision(12)).replace('.', ',');
+			} catch { erro.textContent = 'Não entendi essa conta. Use só números e + - * /'; }
+		}
+
+		// Enter enviava o formulário e apagava a conta.
+		form.addEventListener('submit', e => { e.preventDefault(); calcula(); });
+		form.addEventListener('reset', () => { erro.textContent = ''; });
+		tela.addEventListener('input', () => { erro.textContent = ''; });
+	</script>
 </body>
-
-
+</html>
