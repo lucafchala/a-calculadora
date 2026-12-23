@@ -9,6 +9,8 @@
 	</head>
 
 <body bgcolor="202124" text="black" >
+	<main>
+	<h1 class="so-leitor">Calculadora</h1>
 	<form name="calculator" autocomplete="off">	
 		<div class="teclado">
 			<input type="text" name="ans" value="" aria-label="Conta" inputmode="decimal" class="calculator-input">
@@ -32,6 +34,7 @@
 			<input type="button" class="duas" value="=" aria-label="igual" onClick="calcula()">
 		</div>
 	</form>
+	</main>
 	<script>
 		const form = document.calculator, tela = form.ans, erro = document.getElementById('erro');
 		// No computador já dá para digitar; no celular, focar abriria o teclado por cima dos botões.
@@ -41,14 +44,16 @@
 
 		function calcula() {
 			// Só número e operador chegam ao eval. A vírgula vira ponto: sem isso, 1,5*2 dava 10.
-			const conta = tela.value.replace(/,/g, '.');
+			// E o zero à esquerda sai: para o eval, 010 é 8 (octal).
+			const conta = tela.value.replace(/,/g, '.').replace(/(^|[^\d.])0+(?=\d)/g, '$1');
 			if (!conta.trim()) return;
 			erro.textContent = '';
 			try {
-				if (!/^[\d\s.+\-*\/()]+$/.test(conta) || /\/[\/*]/.test(conta)) throw 0; // "//" abriria um comentário
+				if (!/^(?:\d+e[+-]\d+|[\d\s.+\-*\/()])+$/.test(conta) || /\/[\/*]/.test(conta)) throw 0; // "//" abriria um comentário
 				const r = eval(conta);
 				if (!Number.isFinite(r)) { erro.textContent = 'Não dá para dividir por zero.'; return; }
-				tela.value = String(+r.toPrecision(12)).replace('.', ',');
+				// Os 12 dígitos escondem o 0,30000000000000004; num inteiro, só estragariam a conta.
+				tela.value = String(Number.isInteger(r) ? r : +r.toPrecision(12)).replace('.', ',');
 			} catch { erro.textContent = 'Não entendi essa conta. Use só números e + - * /'; }
 		}
 
